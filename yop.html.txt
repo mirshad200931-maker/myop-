@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ml">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOP - Developed by Mirshad</title>
+  <style>
+    :root {
+      --p: #2b4b8a;
+      --s: #27ae60;
+      --bg: #f8fafc;
+      --e: #e74c3c;
+      --y-green: #8bd4bc;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: #333;
+    }
+
+    header {
+      background: white;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-svg {
+      width: 42px;
+      height: auto;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--p);
+      letter-spacing: 1px;
+    }
+
+    .emergency-btn {
+      background: var(--e);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 11px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 8px rgba(231, 76, 60, 0.2);
+    }
+
+    .page {
+      display: none;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      padding-bottom: 120px;
+    }
+
+    .active {
+      display: block;
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+      border: 1px solid #f0f0f0;
+    }
+
+    h3 {
+      margin-top: 0;
+      color: var(--p);
+      font-size: 18px;
+    }
+
+    select,
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1.5px solid #eee;
+      border-radius: 12px;
+      box-sizing: border-box;
+      font-size: 15px;
+      outline: none;
+      background: #fff;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: var(--p);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .btn-p {
+      background: var(--p);
+      color: white;
+    }
+
+    .btn-s {
+      background: var(--s);
+      color: white;
+    }
+
+    .hosp-item {
+      background: white;
+      padding: 16px;
+      border-radius: 15px;
+      margin-bottom: 12px;
+      border-left: 5px solid var(--y-green);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+    }
+
+    .hosp-item b {
+      font-size: 16px;
+      color: #222;
+    }
+
+    .hosp-item small {
+      color: #777;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* Success Page */
+    #success-page {
+      text-align: center;
+      background: white;
+      min-height: 100vh;
+    }
+
+    .tick-svg {
+      width: 100px;
+      fill: var(--s);
+      margin-bottom: 20px;
+      margin-top: 40px;
+    }
+
+    .ticket-box {
+      background: #f0f4f8;
+      padding: 20px;
+      border-radius: 20px;
+      margin: 20px 0;
+      border: 2px dashed var(--y-green);
+    }
+
+    .ticket-num {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--p);
+      letter-spacing: 2px;
+    }
+
+    .nav-bottom {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0;
+      border-top: 1px solid #eee;
+      z-index: 1000;
+    }
+
+    .nav-item {
+      text-align: center;
+      font-size: 20px;
+      cursor: pointer;
+      color: #bbb;
+      flex: 1;
+    }
+
+    .nav-item.active-nav {
+      color: var(--p);
+    }
+
+    .nav-item small {
+      display: block;
+      font-size: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-container">
+      <svg class="logo-svg" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#2b4b8a" />
+            <stop offset="100%" style="stop-color:#4a89c7" />
+          </linearGradient>
+          <linearGradient id="yGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#8bd4bc" />
+            <stop offset="100%" style="stop-color:#5ca891" />
+          </linearGradient>
+        </defs>
+        <path d="M50,80 Q50,40 200,40 Q350,40 350,80 L350,220 Q350,380 200,420 Q50,380 50,220 Z" fill="url(#shieldGrad)" />
+        <path d="M120,140 L170,140 L200,220 L230,140 L280,140 L225,280 L225,400 L175,400 L175,280 Z" fill="url(#yGrad)" />
+        <path d="M188,109 h24 M200,97 v24" stroke="#8bd4bc" stroke-width="8" fill="none" />
+        <path d="M40,280 Q80,380 340,140" stroke="#1e2a78" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.8" />
+        <path d="M50,320 Q100,380 250,260" stroke="#8bd4bc" stroke-width="15" fill="none" stroke-linecap="round" opacity="0.6" />
+      </svg>
+      <span class="brand">YOP</span>
+    </div>
+    <a href="tel:108" class="emergency-btn">🚑 108 HELP</a>
+  </header>
+
+  <div id="home-page" class="page active">
+    <div class="card">
+      <h3>ബുക്കിംഗ് സെക്ഷൻ</h3>
+      <select id="district-select" onchange="loadHospitals()">
+        <option value="">ജില്ല തിരഞ്ഞെടുക്കുക</option>
+        <option>തിരുവനന്തപുരം</option>
+        <option>കൊല്ലം</option>
+        <option>പത്തനംതിട്ട</option>
+        <option>ആലപ്പുഴ</option>
+        <option>കോട്ടയം</option>
+        <option>ഇടുക്കി</option>
+        <option>എറണാകുളം</option>
+        <option>തൃശ്ശൂർ</option>
+        <option>പാലക്കാട്</option>
+        <option>മലപ്പുറം</option>
+        <option>കോഴിക്കോട്</option>
+        <option>വയനാട്</option>
+        <option>കണ്ണൂർ</option>
+        <option>കാസർഗോഡ്</option>
+      </select>
+      <select id="dept-select" onchange="loadHospitals()">
+        <option value="">വിഭാഗം (Department)</option>
+        <option>General Medicine</option>
+        <option>Cardiology</option>
+        <option>Pediatrics</option>
+        <option>Orthopedics</option>
+        <option>Neurology</option>
+        <option>Dermatology</option>
+        <option>ENT</option>
+        <option>Gynecology</option>
+      </select>
+    </div>
+    <div id="results"></div>
+  </div>
+
+  <div id="profile-page" class="page">
+    <div class="card">
+      <h3>രോഗിയുടെ പ്രൊഫൈൽ</h3>
+      <input type="text" id="p-name" placeholder="പൂർണ്ണമായ പേര്">
+      <input type="email" id="p-email" placeholder="Email Address">
+      <input type="tel" id="p-phone" placeholder="Phone Number">
+      <button class="btn btn-p" onclick="showPage('home-page')">SAVE & CONTINUE</button>
+    </div>
+  </div>
+
+  <div id="booking-page" class="page">
+    <div class="card">
+      <h2 id="book-title" style="text-align:center;">Hospital</h2>
+      <p id="book-dept" style="text-align:center; color:var(--s); font-weight:bold;"></p>
+      <hr border="0" style="border-top:1px solid #eee; margin:15px 0;">
+      <label>രോഗിയുടെ പേര്:</label>
+      <input type="text" id="patient-name" placeholder="Patient Name">
+      <label>തീയതി:</label>
+      <input type="date" id="book-date">
+      <button class="btn btn-s" onclick="processPayment()">CONFIRM & PAY</button>
+      <button class="btn" style="background:#f0f0f0;" onclick="showPage('home-page')">BACK</button>
+    </div>
+  </div>
+
+  <div id="success-page" class="page">
+    <svg class="tick-svg" viewBox="0 0 24 24">
+      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+    </svg>
+    <h2 style="color:var(--s);">ബുക്കിംഗ് വിജയകരമായി!</h2>
+    <p id="confirm-msg" style="padding:0 20px; color:#666;"></p>
+    <div class="ticket-box">
+      <small>TOKEN NUMBER</small><br>
+      <span class="ticket-num" id="ticket-id">#0000</span>
+    </div>
+    <button class="btn btn-p" style="width:80%;" onclick="resetAndHome()">BACK TO HOME</button>
+    <div style="margin-top:40px; font-size:11px; color:#aaa;">Developed by Mirshad | CEO YOP</div>
+  </div>
+
+  <nav class="nav-bottom">
+    <div class="nav-item" id="nav-home" onclick="showPage('home-page')">🏠<small>Home</small></div>
+    <div class="nav-item" id="nav-profile" onclick="showPage('profile-page')">👤<small>Profile</small></div>
+  </nav>
+
+  <script>
+    const hospitalData = {
+      "തിരുവനന്തപുരം": ["Medical College TVM", "KIMS Health", "Cosmopolitan Hospital", "Sree Chitra"],
+      "കൊല്ലം": ["NS Memorial", "Ashtamudi Hospital", "Bishop Benziger"],
+      "പത്തനംതിട്ട": ["Muthoot Hospital", "St. Gregorios", "Pushpagiri"],
+      "ആലപ്പുഴ": ["Medical College ALP", "KVM Hospital", "Sagar Hospital"],
+      "കോട്ടയം": ["Caritas Hospital", "Matha Hospital", "Bharath Hospital"],
+      "ഇടുക്കി": ["St. Johns Idukki", "Highland Hospital"],
+      "എറണാകുളം": ["Aster Medcity", "Amrita Hospital", "Lisie Hospital", "Rajagiri Hospital", "Medical Trust"],
+      "തൃശ്ശൂർ": ["Jubilee Mission", "Amala Hospital", "West Fort", "Elite Mission"],
+      "പാലക്കാട്": ["Lakshmi Hospital", "PK DAS Medical College", "Welcare Hospital"],
+      "മലപ്പുറം": ["Almas Hospital", "Aster MIMS Kottakkal", "KIMS Al Shifa", "Moulana Hospital", "MES Perinthalmanna"],
+      "കോഴിക്കോട്": ["Aster MIMS", "Baby Memorial", "Meitra Hospital", "Iqraa Hospital", "Medical College Calicut"],
+      "വയനാട്": ["Leo Hospital", "Assumption Hospital", "WIMS"],
+      "കണ്ണൂർ": ["Aster MIMS Kannur", "AKG Memorial", "Koyili Hospital", "Dhanalakshmi"],
+      "കാസർഗോഡ്": ["Carewell Hospital", "United Medical Center"]
+    };
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      // നാവിഗേഷൻ കളർ മാറ്റാൻ
+      document.getElementById('nav-home').style.color = (id === 'home-page') ? '#2b4b8a' : '#bbb';
+      document.getElementById('nav-profile').style.color = (id === 'profile-page') ? '#2b4b8a' : '#bbb';
+      window.scrollTo(0, 0);
+    }
+
+    function loadHospitals() {
+      const dist = document.getElementById('district-select').value;
+      const dept = document.getElementById('dept-select').value;
+      const results = document.getElementById('results');
+      results.innerHTML = "";
+      if (dist && hospitalData[dist]) {
+        hospitalData[dist].forEach(h => {
+          results.innerHTML += `
+                <div class="hosp-item" onclick="startBooking('${h}', '${dept || 'General Medicine'}')">
+                    <b>${h}</b>
+                    <small>📍 ${dist} | 🏥 ${dept || 'General'}</small>
+                </div>`;
+        });
+      }
+    }
+
+    function startBooking(h, d) {
+      document.getElementById('book-title').innerText = h;
+      document.getElementById('book-dept').innerText = d;
+      showPage('booking-page');
+    }
+
+    function processPayment() {
+      const name = document.getElementById('patient-name').value;
+      if (!name) return alert("ദയവായി പേര് നൽകുക");
+      const ticket = "YOP-" + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('ticket-id').innerText = ticket;
+      document.getElementById('confirm-msg').innerText = "പ്രിയപ്പെട്ട " + name + ", നിങ്ങളുടെ ഒപി ബുക്കിംഗ് വിജയകരമായി പൂർത്തിയായിട്ടുണ്ട്.";
+      showPage('success-page');
+    }
+
+    function resetAndHome() {
+      // ഇൻപുട്ടുകൾ ക്ലിയർ ചെയ്യാൻ
+      document.getElementById('patient-name').value = "";
+      document.getElementById('district-select').value = "";
+      document.getElementById('results').innerHTML = "";
+      showPage('home-page');
+    }
+  </script>
+</body>
+
+</html>
